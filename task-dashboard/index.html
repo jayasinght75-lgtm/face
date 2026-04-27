@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Flow - Task & Pomodoro Dashboard</title>
+    <meta name="description" content="A premium task management dashboard with an integrated Pomodoro timer for enhanced productivity.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="dashboard-container">
+        <header class="dashboard-header">
+            <h1>Focus Flow</h1>
+            <p>Master your time, conquer your tasks.</p>
+        </header>
+
+        <div class="dashboard-content">
+            <!-- Left Column: Task Manager -->
+            <section class="glass-panel task-section">
+                <header class="panel-header">
+                    <h2>Your Tasks</h2>
+                    <span class="task-count" id="task-count">0 Tasks</span>
+                </header>
+                
+                <form id="task-form" class="task-form">
+                    <input type="text" id="task-input" placeholder="What needs to be done?" autocomplete="off" required>
+                    <button type="submit" class="btn-primary" aria-label="Add Task">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    </button>
+                </form>
+
+                <ul id="task-list" class="task-list">
+                    <!-- Tasks will be injected here via JS -->
+                </ul>
+            </section>
+
+            <!-- Right Column: Pomodoro Timer -->
+            <section class="glass-panel timer-section">
+                <header class="panel-header">
+                    <h2>Pomodoro Timer</h2>
+                    <div class="timer-mode-toggle">
+                        <button class="mode-btn active" data-mode="work">Work</button>
+                        <button class="mode-btn" data-mode="break">Break</button>
+                    </div>
+                </header>
+
+                <div class="timer-display">
+                    <svg class="progress-ring" width="240" height="240">
+                        <circle class="progress-ring__circle-bg" stroke="rgba(255, 255, 255, 0.1)" stroke-width="8" fill="transparent" r="110" cx="120" cy="120"/>
+                        <circle class="progress-ring__circle" id="progress-circle" stroke="url(#gradient)" stroke-width="8" fill="transparent" r="110" cx="120" cy="120"/>
+                        <defs>
+                            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#8b5cf6" />
+                                <stop offset="100%" stop-color="#3b82f6" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="time-left" id="time-left">25:00</div>
+                    <div class="timer-status" id="timer-status">Ready to focus</div>
+                </div>
+
+                <div class="timer-controls">
+                    <button id="btn-toggle-timer" class="btn-primary timer-btn">
+                        <svg id="icon-play" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <svg id="icon-pause" style="display: none;" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                    </button>
+                    <button id="btn-reset-timer" class="btn-secondary timer-btn" aria-label="Reset Timer">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
